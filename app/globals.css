@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  /* Subtle digital grid */
+  .laser-grid {
+    background-image:
+      linear-gradient(to right, rgba(57, 255, 20, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(57, 255, 20, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Animated laser sweep for primary CTA */
+  .btn-laser-sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%) skewX(-20deg);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(245, 255, 240, 0.55),
+      transparent
+    );
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .btn-laser-sweep:hover::after {
+    transform: translateX(120%) skewX(-20deg);
+  }
+}
+
+/* Scanning line animation */
+@keyframes scanlineMove {
+  0% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.animate-scanline {
+  animation: scanlineMove 7s linear infinite;
+}
+
+/* Holographic ring rotation */
+@keyframes ringSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-ring-slow {
+  animation: ringSpin 24s linear infinite;
+}
+
+.animate-ring-reverse {
+  animation: ringSpin 18s linear infinite reverse;
+}
+
+/* Laser beam pulse */
+@keyframes beamPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-beam {
+  animation: beamPulse 3.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-scanline,
+  .animate-ring-slow,
+  .animate-ring-reverse,
+  .animate-beam {
+    animation: none !important;
+  }
+  .btn-laser-sweep::after {
+    transition: none !important;
+  }
+}
