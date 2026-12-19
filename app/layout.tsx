@@ -1,26 +1,31 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Ubuntu, Space_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { GlobalLaserDot } from "@/components/GlobalLaserDot";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+const spaceGrotesk = localFont({
+  src: "./fonts/space-grotesk.woff2",
+  weight: "600 700",
+  style: "normal",
   variable: "--font-space-grotesk",
   display: "swap",
 });
 
-const ubuntu = Ubuntu({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const ubuntu = localFont({
+  src: [
+    { path: "./fonts/ubuntu-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ubuntu-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-ubuntu",
   display: "swap",
 });
 
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const spaceMono = localFont({
+  src: [
+    { path: "./fonts/space-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/space-mono-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-space-mono",
   display: "swap",
 });
