@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { RELEASE_CONFIG } from "@/lib/releaseConfig";
+import { RELEASES, RELEASE_CONFIG } from "@/lib/releaseConfig";
 
 type TabId = "reqs" | "guide" | "trouble" | "notes";
 
@@ -191,8 +191,7 @@ export function InstallationGuide() {
             )
           </p>
           <p className="font-body text-body-sm text-on-surface-variant">
-            Compatible with {RELEASE_CONFIG.PLATFORM}. Download from GitHub
-            Releases, launch{" "}
+            Compatible with {RELEASE_CONFIG.PLATFORM}. Download and launch{" "}
             <span className="font-mono text-on-surface">
               {RELEASE_CONFIG.FILE_NAME}
             </span>{" "}
@@ -222,19 +221,29 @@ export function InstallationGuide() {
           role="tabpanel"
           aria-labelledby="install-tab-notes"
           hidden={activeTab !== "notes"}
-          className="flex flex-col gap-2"
+          className="flex flex-col gap-3"
         >
-          <p className="font-body text-body-md text-on-surface">
-            Release{" "}
-            <span className="font-mono text-primary">
-              {RELEASE_CONFIG.VERSION}
-            </span>{" "}
-            —{" "}
-            <span className="font-mono">{RELEASE_CONFIG.RELEASE_DATE}</span>
-          </p>
-          <p className="font-body text-body-sm text-on-surface-variant">
-            {RELEASE_CONFIG.RELEASE_NOTES}
-          </p>
+          {RELEASES.map((release) => (
+            <div
+              key={release.version}
+              className="flex flex-col gap-1 pb-3 last:pb-0 border-b last:border-b-0 border-outline/60"
+            >
+              <p className="font-body text-body-md text-on-surface flex flex-wrap items-center gap-2">
+                <span>
+                  {release.name}
+                  {release.releaseDate ? ` — ${release.releaseDate}` : ""}
+                </span>
+                {release.isLatest && (
+                  <span className="px-2 py-0.5 rounded bg-primary/15 border border-primary/50 font-mono text-label-sm text-primary uppercase">
+                    {release.badge}
+                  </span>
+                )}
+              </p>
+              <p className="font-body text-body-sm text-on-surface-variant">
+                {release.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </div>

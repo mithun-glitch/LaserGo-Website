@@ -62,9 +62,7 @@ export function Navbar() {
 
         {/* Right: Version Placeholder + Glowing Download Button + Mobile Toggle */}
         <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-          <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded bg-surface-container border border-outline font-mono text-label-sm text-on-surface-variant">
-            {RELEASE_CONFIG.VERSION}
-          </span>
+
           <a
             href={HAS_DOWNLOAD_URL ? RELEASE_CONFIG.DOWNLOAD_URL : "#download"}
             download={HAS_DOWNLOAD_URL ? RELEASE_CONFIG.FILE_NAME : undefined}

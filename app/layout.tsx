@@ -31,7 +31,7 @@ const spaceMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "LASERGO — Neon Laser Experience",
+  title: "LASERGO",
   description:
     "Turn your smartphone into a wireless laser pointer and presentation controller for Windows. Move, draw, scroll and navigate presentations over your local network.",
 };

@@ -46,17 +46,6 @@ const FAQ_ITEMS = [
     answer:
       "Yes. Use Scroll Mode, Laser Mode, and Draw Mode to pan, point, and annotate PDF documents remotely.",
   },
-  {
-    id: "open-source",
-    question: "Is LaserGo open source?",
-    answer: RELEASE_CONFIG.OPEN_SOURCE_STATUS,
-  },
-  {
-    id: "bug",
-    question: "How do I report a bug?",
-    answer:
-      "Bug reporting instructions and the official repository link will be posted alongside the first public release. Include your Windows version, LaserGo version, and steps to reproduce.",
-  },
 ] as const;
 
 export function FAQ() {
