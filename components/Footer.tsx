@@ -52,8 +52,7 @@ export function Footer() {
             Copyright © 2026 LASERGO.
           </span>
           <span className="font-mono text-label-sm text-on-surface-variant">
-            WINDOWS DESKTOP // {RELEASE_CONFIG.VERSION}
-          </span>
+            MITHUN C          </span>
         </div>
       </div>
     </footer>
